@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyApps – Analyte MDM Test Application (Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner">
+    DEMO TEST APPLICATION – simulated workflow for test automation practice. Not a real system. No real data.
+    <span id="mode-indicator" class="mode-indicator"></span>
+  </div>
+
+  <!-- ================= LOGIN PAGE ================= -->
+  <section id="page-login" class="page">
+    <div class="login-card">
+      <h1 class="brand">MyApps</h1>
+      <p class="subtitle">Sign in to continue</p>
+      <form id="login-form" autocomplete="off">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter username" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" />
+        <button id="btn-login" type="submit" class="btn primary full">Login</button>
+        <div id="login-error" class="error" role="alert"></div>
+      </form>
+      <details class="demo-creds">
+        <summary>Demo users</summary>
+        <table>
+          <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+          <tr><td>Analyte Master</td><td>analyte.master</td><td>Master@123</td></tr>
+          <tr><td>Analyte Approver</td><td>analyte.approver</td><td>Approver@123</td></tr>
+          <tr><td>Substance Data Maintainer</td><td>sdm.user</td><td>Sdm@123</td></tr>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= MYAPPS PORTAL ================= -->
+  <section id="page-portal" class="page hidden">
+    <header class="topbar">
+      <span class="brand-sm">MyApps</span>
+      <span class="spacer"></span>
+      <span id="portal-user" class="user-label"></span>
+      <button id="btn-portal-logout" class="btn link">Logout</button>
+    </header>
+    <main class="portal-main">
+      <h2>My Applications</h2>
+      <input id="app-search" type="search" placeholder="Search applications..." aria-label="Search applications" />
+      <div id="app-results" class="app-grid"></div>
+    </main>
+  </section>
+
+  <!-- ================= MDM APPLICATION ================= -->
+  <section id="page-mdm" class="page hidden">
+    <header class="topbar mdm">
+      <span class="brand-sm">Informatica MDM QA <small>(demo)</small></span>
+      <span class="spacer"></span>
+      <span id="mdm-user" class="user-label"></span>
+      <button id="btn-logout" class="btn link" title="Logout">Logout</button>
+    </header>
+    <div class="mdm-layout">
+      <nav class="leftnav" aria-label="Left navigation">
+        <button id="nav-new" class="nav-item" title="New"><span class="ico">＋</span><span>New</span></button>
+        <button id="nav-tasks" class="nav-item" title="Task Manager"><span class="ico">☑</span><span>Task Manager</span></button>
+        <button id="nav-records" class="nav-item" title="Analyte Records"><span class="ico">≡</span><span>Analyte Records</span></button>
+        <button id="nav-email" class="nav-item" title="Email Notifications"><span class="ico">✉</span><span>Email Notifications</span></button>
+      </nav>
+      <main id="mdm-content" class="mdm-content">
+        <!-- views rendered by app.js -->
+      </main>
+    </div>
+  </section>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <footer class="footer">
+    <button id="btn-reset" class="btn link small">Reset demo data</button>
+    <span>·</span>
+    <label class="small"><input type="checkbox" id="chk-defect" /> Defect mode (forces the test to FAIL)</label>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
